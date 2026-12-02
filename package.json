@@ -79,7 +79,7 @@
 	"peerDependencies": {
 		"jest": ">=28"
 	},
-	"packageManager": "pnpm@12.24.0",
+	"packageManager": "pnpm@12.25.1",
 	"engines": {
 		"node": "^20.19.0 || ^22.13.0 || >=24"
 	}
