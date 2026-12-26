@@ -1,0 +1,23 @@
+name: pr-preview
+
+# Publishes a preview of the site for a pull request that changes it, and removes it on close.
+on:
+  pull_request:
+    # `closed` must be listed, or previews are never removed.
+    types: [opened, reopened, synchronize, closed]
+    paths:
+      - "apps/website/**"
+      - ".github/workflows/pr-preview.yml"
+
+permissions: {}
+
+jobs:
+  preview:
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-preview.yml@v2
+    permissions:
+      contents: write # push to gh-pages
+      pull-requests: write # the preview comment
+    with:
+      publish-dir: apps/website/dist
+      install-command: pnpm --dir apps/website install --frozen-lockfile
+      build-command: pnpm --dir apps/website build

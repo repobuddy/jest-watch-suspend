@@ -1,0 +1,22 @@
+name: deploy-pages
+
+# Pushes the site to the gh-pages branch, which the repository's Pages source must serve.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/website/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: repobuddy/.github/.github/workflows/pnpm-pages-deploy.yml@v2
+    permissions:
+      contents: write # push to gh-pages
+    with:
+      publish-dir: apps/website/dist
+      install-command: pnpm --dir apps/website install --frozen-lockfile
+      build-command: pnpm --dir apps/website build
