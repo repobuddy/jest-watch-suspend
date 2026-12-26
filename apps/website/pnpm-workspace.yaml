@@ -1,0 +1,9 @@
+# The site is its own pnpm project, with its own lockfile. The library's
+# install, build and release never see these dependencies.
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# The same supply-chain soak as the library's, with no exemptions.
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true

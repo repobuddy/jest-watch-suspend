@@ -4,7 +4,9 @@
 	"files": {
 		"includes": [
 			"!**/.pnpm-store",
+			"!**/.astro",
 			"!**/coverage",
+			"!**/dist",
 			"!**/lib",
 			"!**/node_modules",
 			"!pnpm-lock.yaml",
