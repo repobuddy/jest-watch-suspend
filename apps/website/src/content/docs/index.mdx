@@ -1,0 +1,69 @@
+---
+title: jest-watch-suspend
+description: Pause and resume test runs in Jest watch mode with a key press.
+template: splash
+hero:
+  tagline: Press s to pause test runs in Jest watch mode. Press it again to resume.
+  actions:
+    - text: Options and keys
+      link: /jest-watch-suspend/reference/
+      icon: right-arrow
+    - text: What suspend does
+      link: /jest-watch-suspend/behavior/
+      icon: document
+      variant: minimal
+---
+
+## What it does
+
+In watch mode, Jest runs tests each time you save a file.
+This watch plugin adds a key that turns those runs off until you press it again.
+Watch mode stays open, and resuming starts a run.
+
+While runs are off you can:
+
+- save several files, then run the tests once;
+- set a filename filter (`p`) and a test name filter (`t`) before anything runs;
+- start watch mode without the first run.
+
+## Set it up
+
+```sh
+npm install --save-dev jest-watch-suspend
+```
+
+Add the plugin to your Jest configuration:
+
+```js
+// jest.config.js
+module.exports = {
+  watchPlugins: ['jest-watch-suspend']
+}
+```
+
+Then run `jest --watch` or `jest --watchAll`. The watch menu lists the new key:
+
+```text
+ › Press s to suspend watch mode.
+```
+
+After you press it, Jest prints `Test is suspended.`, and the menu entry reads `resume watch mode`.
+
+To start watch mode with runs already off, set [`suspend-on-start`](/jest-watch-suspend/reference/#options).
+
+## Do you need it?
+
+It is useful if you keep watch mode open and sometimes don't want a save to start a run.
+
+It is the wrong tool when:
+
+- You want the last results to stay on screen while you edit. A save still [clears the screen](/jest-watch-suspend/behavior/#a-save-still-clears-the-screen).
+- You want to stop a run that is in progress and stay paused. The key [interrupts the run but does not suspend](/jest-watch-suspend/behavior/#during-a-run).
+- You run Jest without `--watch` or `--watchAll`. The plugin has no effect there.
+
+## Requirements
+
+- Jest 28 or later.
+- Node.js `^20.19.0`, `^22.13.0`, or 24 and later.
+
+The package is ES module only. Jest loads it from the name in `watchPlugins`.
